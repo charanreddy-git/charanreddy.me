@@ -95,10 +95,74 @@
       }
 
       /* Introduction */
-      h1 img {
+      .logo {
         display: block;
         width: min(100%, clamp(16rem, 42vw, 26rem));
         height: auto;
+        overflow: visible;
+      }
+
+      .logo mask path {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 46;
+        stroke-dasharray: 1.01 2;
+      }
+
+      .pen {
+        fill: #f0201a;
+      }
+
+      /* The point is only out while the pen writes. */
+      .nib {
+        transform: scaleY(0);
+        transform-origin: 0 -17.5px;
+      }
+
+      /* The red stroke of the logo writes the name once, then takes its place
+         in the first d. Each letter's --at and --for match the pen's speed. */
+      @media (prefers-reduced-motion: no-preference) {
+        @supports (offset-path: path("M0 0H1")) {
+          .logo mask path {
+            animation: write var(--for) var(--at) linear backwards;
+          }
+
+          .pen {
+            transform: none;
+            offset-path: path("M172 249A85.5 87 0 1 0 172 351L222.5 -5V405V300A76 87 0 0 1 374.5 300V405L616.5 300A89.75 87 0 0 0 437 300A89.75 87 0 0 0 616.5 300V195V405L698.5 195V405V300A76 87 0 0 1 823 233L1034.8 300A89.75 87 0 0 0 855.3 300A89.75 87 0 0 0 1034.8 300V195V405L1116.8 195V405V300A76 87 0 0 1 1268.8 300V405L1410.8 195V405V300A76 87 0 0 1 1535.3 233L1580 300H1738.5A86 87 0 1 0 1722 351L1973 300A89.75 87 0 0 0 1793.5 300A89.75 87 0 0 0 1973 300V195V405L2220 300A89.75 87 0 0 0 2040.5 300A89.75 87 0 0 0 2220 300V-5V405L2296 195V300A76 87 0 0 0 2448 300V195V605C2620 100 1973 -420 1973 217");
+            offset-anchor: 0 0;
+            offset-rotate: 0deg;
+            offset-distance: 100%;
+            animation: pen 3.5s 0.3s linear backwards;
+          }
+
+          .nib {
+            animation: nib 0.15s 3.65s linear backwards;
+          }
+        }
+      }
+
+      @keyframes write {
+        from {
+          stroke-dashoffset: 1.01;
+        }
+      }
+
+      @keyframes pen {
+        from {
+          offset-distance: 0%;
+        }
+
+        80% {
+          offset-distance: 89.861%;
+          animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+        }
+      }
+
+      @keyframes nib {
+        from {
+          transform: none;
+        }
       }
 
       .intro {
@@ -219,7 +283,41 @@
   </head>
   <body>
     <header class="intro">
-      <h1><img src="images/charan-reddy.svg" width="2465" height="600" alt="Charan Reddy"></h1>
+      <h1>
+        <svg class="logo" viewBox="0 0 2465 600" role="img" aria-label="Charan Reddy">
+          <!-- One line per letter, in writing order. They uncover the logo below. -->
+          <mask id="writing" maskUnits="userSpaceOnUse" x="0" y="0" width="2465" height="600">
+            <path style="--at: 0.3s; --for: 0.113s" pathLength="1" d="M172 249A85.5 87 0 1 0 172 351"/>
+            <path style="--at: 0.506s; --for: 0.228s" pathLength="1" d="M222.5 -5V405V300A76 87 0 0 1 374.5 300V405"/>
+            <path style="--at: 0.803s; --for: 0.226s" pathLength="1" d="M616.5 300A89.75 87 0 0 0 437 300A89.75 87 0 0 0 616.5 300V195V405"/>
+            <path style="--at: 1.088s; --for: 0.129s" pathLength="1" d="M698.5 195V405V300A76 87 0 0 1 823 233"/>
+            <path style="--at: 1.275s; --for: 0.226s" pathLength="1" d="M1034.8 300A89.75 87 0 0 0 855.3 300A89.75 87 0 0 0 1034.8 300V195V405"/>
+            <path style="--at: 1.56s; --for: 0.176s" pathLength="1" d="M1116.8 195V405V300A76 87 0 0 1 1268.8 300V405"/>
+            <path style="--at: 1.802s; --for: 0.129s" pathLength="1" d="M1410.8 195V405V300A76 87 0 0 1 1535.3 233"/>
+            <path style="--at: 1.952s; --for: 0.168s" pathLength="1" d="M1580 300H1738.5A86 87 0 1 0 1722 351"/>
+            <path style="--at: 2.187s; --for: 0.226s" pathLength="1" d="M1973 300A89.75 87 0 0 0 1793.5 300A89.75 87 0 0 0 1973 300V195V405"/>
+            <path style="--at: 2.483s; --for: 0.33s" pathLength="1" d="M2220 300A89.75 87 0 0 0 2040.5 300A89.75 87 0 0 0 2220 300V-5V405"/>
+            <path style="--at: 2.872s; --for: 0.228s" pathLength="1" d="M2296 195V300A76 87 0 0 0 2448 300V195V605"/>
+          </mask>
+          <path mask="url(#writing)" d="
+            M179.5 231.1A103 103 0 1 0 179.5 368.9L154.7 346.6A68 71.7 0 1 1 154.7 253.4Z
+            M205.5 0H239.5V227.2A89 103 0 0 1 391.5 300V400H357.5V300A59 71.7 0 0 0 239.5 300V400H205.5Z
+            M633.5 200V400H599.5V368.4A103 103 0 1 1 599.5 231.6V200ZM599.5 300A72.5 71.7 0 0 0 454.5 300A72.5 71.7 0 0 0 599.5 300Z
+            M681.5 200H715.5V227.2A89 103 0 0 1 825.7 212.7L806.3 239.5A59 71.7 0 0 0 715.5 300V400H681.5Z
+            M1051.8 200V400H1017.8V368.4A103 103 0 1 1 1017.8 231.6V200ZM1017.8 300A72.5 71.7 0 0 0 872.8 300A72.5 71.7 0 0 0 1017.8 300Z
+            M1099.8 200H1133.8V227.2A89 103 0 0 1 1285.8 300V400H1251.8V300A59 71.7 0 0 0 1133.8 300V400H1099.8Z
+            M1393.8 200H1427.8V227.2A89 103 0 0 1 1537.9 212.7L1518.5 239.5A59 71.7 0 0 0 1427.8 300V400H1393.8Z
+            M1754.8 315.6A103 103 0 1 0 1729.5 368.9L1704.7 346.6A68 71.7 0 0 1 1586.6 315.6ZM1586.6 284.4A68 71.7 0 0 1 1719.4 284.4Z
+            M1990 200V400H1956V368.4A103 103 0 1 1 1956 231.6V200ZM1956 300A72.5 71.7 0 0 0 1811 300A72.5 71.7 0 0 0 1956 300Z
+            M2237 0V400H2203V368.4A103 103 0 1 1 2203 231.6V0ZM2203 300A72.5 71.7 0 0 0 2058 300A72.5 71.7 0 0 0 2203 300Z
+            M2465 600H2431V372.8A89 103 0 0 1 2279 300V200H2313V300A59 71.7 0 0 0 2431 300V200H2465Z
+          "/>
+          <g class="pen" transform="translate(1973 217)">
+            <path d="M-17 -217H17V-17H-17Z"/>
+            <path class="nib" d="M-17 -17.5H17V-17L0 0L-17 -17Z"/>
+          </g>
+        </svg>
+      </h1>
       <p>I build web apps and tools that make everyday work easier.</p>
       <p class="muted">Software engineer in Hyderabad, India</p>
       <address class="contact">
