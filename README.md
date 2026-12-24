@@ -20,4 +20,8 @@ The page cuts any other size to the same shape, from the top.
 
 ## Logo
 
-The name at the top of the page is `images/charan-reddy.svg`.
+- `images/charan-reddy.svg`: the name at the top of the page.
+- `images/icon.svg`: the icon in the browser tab.
+- `images/og.png`: the picture that apps show when someone shares the link, 1200 by 630 pixels.
+
+Apps save that last picture by its address. After changing it, raise the number at the end of `og:image` in `index.html`, so they load the new one.
