@@ -95,74 +95,10 @@
       }
 
       /* Introduction */
-      .logo {
+      h1 img {
         display: block;
         width: min(100%, clamp(16rem, 42vw, 26rem));
         height: auto;
-        overflow: visible;
-      }
-
-      .logo mask path {
-        fill: none;
-        stroke: #fff;
-        stroke-width: 46;
-        stroke-dasharray: 1.01 2;
-      }
-
-      .pen {
-        fill: #f0201a;
-      }
-
-      /* The point is only out while the pen writes. */
-      .nib {
-        transform: scaleY(0);
-        transform-origin: 0 -17.5px;
-      }
-
-      /* The red stroke of the logo writes the name once, then takes its place
-         in the first d. Each letter's --at and --for match the pen's speed. */
-      @media (prefers-reduced-motion: no-preference) {
-        @supports (offset-path: path("M0 0H1")) {
-          .logo mask path {
-            animation: write var(--for) var(--at) linear backwards;
-          }
-
-          .pen {
-            transform: none;
-            offset-path: path("M172 249A85.5 87 0 1 0 172 351L222.5 -5V405V300A76 87 0 0 1 374.5 300V405L616.5 300A89.75 87 0 0 0 437 300A89.75 87 0 0 0 616.5 300V195V405L698.5 195V405V300A76 87 0 0 1 823 233L1034.8 300A89.75 87 0 0 0 855.3 300A89.75 87 0 0 0 1034.8 300V195V405L1116.8 195V405V300A76 87 0 0 1 1268.8 300V405L1410.8 195V405V300A76 87 0 0 1 1535.3 233L1580 300H1738.5A86 87 0 1 0 1722 351L1973 300A89.75 87 0 0 0 1793.5 300A89.75 87 0 0 0 1973 300V195V405L2220 300A89.75 87 0 0 0 2040.5 300A89.75 87 0 0 0 2220 300V-5V405L2296 195V300A76 87 0 0 0 2448 300V195V605C2620 100 1973 -420 1973 217");
-            offset-anchor: 0 0;
-            offset-rotate: 0deg;
-            offset-distance: 100%;
-            animation: pen 3.5s 0.3s linear backwards;
-          }
-
-          .nib {
-            animation: nib 0.15s 3.65s linear backwards;
-          }
-        }
-      }
-
-      @keyframes write {
-        from {
-          stroke-dashoffset: 1.01;
-        }
-      }
-
-      @keyframes pen {
-        from {
-          offset-distance: 0%;
-        }
-
-        80% {
-          offset-distance: 89.861%;
-          animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
-        }
-      }
-
-      @keyframes nib {
-        from {
-          transform: none;
-        }
       }
 
       .intro {
@@ -202,6 +138,403 @@
         position: absolute;
         inset: -0.75rem;
         content: "";
+      }
+
+      /* Animation: lengths are in --u, one hundredth of its width. */
+      .reel {
+        width: 20rem;
+        max-width: 100%;
+        margin-top: 3rem;
+        font-size: 1rem;
+        letter-spacing: 0;
+      }
+
+      .stage {
+        --u: min(0.2rem, (100vw - 2.5rem) / 100);
+        position: relative;
+        height: calc(100 * var(--u));
+      }
+
+      .stage > * {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+      }
+
+      .stage i {
+        --open: #e4e4e4;
+        --solved: #e4e4e4;
+        --pop: 14;
+        --dx: -1;
+        --dr: -18;
+        --dw: 5.9;
+        --dh: 7;
+        --dc: 50% 50% 0 0 / 3.4% 3.4% 0 0;
+        --tr: -40;
+        --tw: 1.6;
+        --th: 5;
+        --tc: 0;
+        opacity: clamp(0.2, var(--i, 99) + 1 - var(--hand), 1);
+        width: calc(var(--dw) * var(--u));
+        height: calc(var(--dh) * var(--u));
+        border-radius: var(--dc);
+        background: #000;
+        transform: translate(calc(var(--dx) * var(--u)), calc(21 * var(--u))) rotate(var(--a)) translate(0px, calc(var(--dr) * var(--u))) rotate(0deg);
+      }
+
+      .stage .line {
+        --solved: #000;
+        --pop: 17;
+      }
+
+      .stage .done {
+        --open: #000;
+        --solved: #000;
+      }
+
+      .stage .hour {
+        --tr: -38.5;
+        --tw: 2.6;
+        --th: 8;
+      }
+
+      .stage .hub {
+        --a: 0deg;
+        --dx: 17.8;
+        --dr: 0;
+        --dw: 7;
+        --dh: 42.6;
+        --dc: 0;
+        --tr: 0;
+        --tw: 8;
+        --th: 8;
+        --tc: 4;
+      }
+
+      .stage .back {
+        width: 0;
+        height: 0;
+        background: #f1f1f1;
+      }
+
+      .stage .red {
+        width: calc(7 * var(--u));
+        height: calc(42 * var(--u));
+        background: #f0201a;
+        transform: translate(calc(17.8 * var(--u)), calc(-21 * var(--u))) rotate(0deg) translate(0px, 0px) rotate(0deg);
+      }
+
+      .reel-foot {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 1rem;
+        color: var(--muted);
+      }
+
+      .names {
+        display: grid;
+      }
+
+      .names span {
+        grid-area: 1 / 1;
+        opacity: 0;
+      }
+
+      .reel label {
+        position: relative;
+        display: none;
+        cursor: pointer;
+      }
+
+      .reel label::after {
+        position: absolute;
+        inset: -0.75rem;
+        content: "";
+      }
+
+      .reel label:hover,
+      #pause:checked ~ .reel-foot label {
+        color: var(--text);
+      }
+
+      #pause:checked ~ .reel-foot label span:first-child,
+      #pause:not(:checked) ~ .reel-foot label span:last-child {
+        display: none;
+      }
+
+      #pause:focus-visible ~ .reel-foot label {
+        border-radius: 2px;
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+
+      /* One loop is 16 seconds. Without motion, the d stays still. */
+      @media (prefers-reduced-motion: no-preference) {
+        .stage i {
+          animation: piece 16s calc((var(--r) + var(--c) + 4) * 45ms) cubic-bezier(0.65, -0.1, 0.2, 1.08) infinite;
+        }
+
+        .stage {
+          animation: hand 16s 0.15s linear infinite;
+        }
+
+        .stage .back {
+          animation: back 16s 0.15s cubic-bezier(0.65, 0, 0.2, 1) infinite;
+        }
+
+        .stage .red {
+          animation:
+            red 16s 0.15s cubic-bezier(0.65, 0, 0.15, 1) infinite,
+            caret 16s 0.15s step-end infinite;
+        }
+
+        .names span {
+          animation: name 16s 1.6s infinite;
+        }
+
+        .names span:nth-child(2) {
+          animation-delay: 4.5s;
+        }
+
+        .names span:nth-child(3) {
+          animation-delay: 7.4s;
+        }
+
+        .names span:nth-child(4) {
+          animation-delay: 10.8s;
+        }
+
+        .reel label {
+          display: block;
+        }
+
+        #pause:checked ~ *,
+        #pause:checked ~ * * {
+          animation-play-state: paused;
+        }
+      }
+
+      @keyframes piece {
+        0%, 6%, 93%, 100% {
+          transform: translate(calc(var(--dx) * var(--u)), calc(21 * var(--u))) rotate(var(--a)) translate(0px, calc(var(--dr) * var(--u))) rotate(0deg);
+          width: calc(var(--dw) * var(--u));
+          height: calc(var(--dh) * var(--u));
+          border-radius: var(--dc);
+          background: #000;
+        }
+
+        12%, 14% {
+          transform: translate(0px, 0px) rotate(0deg) translate(calc(var(--c) * 17 * var(--u)), calc(var(--r) * 17 * var(--u))) rotate(0deg);
+          width: calc(14 * var(--u));
+          height: calc(14 * var(--u));
+          border-radius: calc(2.5 * var(--u));
+          background: var(--open);
+        }
+
+        15.5% {
+          transform: translate(0px, 0px) rotate(0deg) translate(calc(var(--c) * 17 * var(--u)), calc(var(--r) * 17 * var(--u))) rotate(0deg);
+          width: calc(var(--pop) * var(--u));
+          height: calc(var(--pop) * var(--u));
+          border-radius: calc(2.5 * var(--u));
+          background: var(--solved);
+        }
+
+        17%, 26% {
+          transform: translate(0px, 0px) rotate(0deg) translate(calc(var(--c) * 17 * var(--u)), calc(var(--r) * 17 * var(--u))) rotate(0deg);
+          width: calc(14 * var(--u));
+          height: calc(14 * var(--u));
+          border-radius: calc(2.5 * var(--u));
+          background: var(--solved);
+        }
+
+        31%, 43% {
+          transform: translate(0px, 0px) rotate(0deg) translate(calc(var(--x) * var(--u)), calc(var(--r) * 11 * var(--u))) rotate(0deg);
+          width: calc(var(--w) * var(--u));
+          height: calc(4.5 * var(--u));
+          border-radius: calc(1 * var(--u));
+          background: #000;
+        }
+
+        49% {
+          animation-timing-function: linear;
+          transform: translate(0px, 0px) rotate(38deg) translate(calc(var(--bc, var(--c)) * 6 * var(--u)), calc((24 + var(--br, var(--r)) * 6) * var(--u))) rotate(0deg);
+          width: calc(5.6 * var(--u));
+          height: calc(5.6 * var(--u));
+          border-radius: calc(3 * var(--u));
+          background: #000;
+        }
+
+        63% {
+          transform: translate(0px, 0px) rotate(22deg) translate(calc(var(--bc, var(--c)) * 6 * var(--u)), calc((24 + var(--br, var(--r)) * 6) * var(--u))) rotate(0deg);
+          width: calc(5.6 * var(--u));
+          height: calc(5.6 * var(--u));
+          border-radius: calc(3 * var(--u));
+          background: #000;
+        }
+
+        69%, 87% {
+          transform: translate(0px, 0px) rotate(var(--a)) translate(0px, calc(var(--tr) * var(--u))) rotate(0deg);
+          width: calc(var(--tw) * var(--u));
+          height: calc(var(--th) * var(--u));
+          border-radius: calc(var(--tc) * var(--u));
+          background: #000;
+        }
+      }
+
+      @keyframes red {
+        0%, 6% {
+          transform: translate(calc(17.8 * var(--u)), calc(-21 * var(--u))) rotate(0deg) translate(0px, 0px) rotate(0deg);
+          width: calc(7 * var(--u));
+          height: calc(42 * var(--u));
+          border-radius: 0;
+        }
+
+        12%, 18.5% {
+          transform: translate(calc(-39 * var(--u)), calc(-39 * var(--u))) rotate(-45deg) translate(0px, 0px) rotate(0deg);
+          width: calc(5 * var(--u));
+          height: calc(5 * var(--u));
+          border-radius: calc(2.5 * var(--u));
+        }
+
+        22%, 26% {
+          transform: translate(0px, 0px) rotate(-45deg) translate(0px, 0px) rotate(0deg);
+          width: calc(5 * var(--u));
+          height: calc(114 * var(--u));
+          border-radius: calc(2.5 * var(--u));
+        }
+
+        31%, 43% {
+          transform: translate(calc(-4 * var(--u)), calc(22 * var(--u))) rotate(0deg) translate(0px, 0px) rotate(0deg);
+          width: calc(2.4 * var(--u));
+          height: calc(9 * var(--u));
+          border-radius: 0;
+        }
+
+        49% {
+          transform: translate(0px, 0px) rotate(38deg) translate(0px, calc(-34 * var(--u))) rotate(0deg);
+          width: calc(36 * var(--u));
+          height: calc(42 * var(--u));
+          border-radius: calc(18 * var(--u)) calc(18 * var(--u)) 0 0;
+        }
+
+        52% {
+          transform: translate(0px, 0px) rotate(34.6deg) translate(0px, calc(-21 * var(--u))) rotate(0deg);
+          width: calc(36 * var(--u));
+          height: calc(42 * var(--u));
+          border-radius: calc(18 * var(--u)) calc(18 * var(--u)) 0 0;
+          animation-timing-function: linear;
+        }
+
+        63% {
+          transform: translate(0px, 0px) rotate(22deg) translate(0px, calc(-21 * var(--u))) rotate(0deg);
+          width: calc(36 * var(--u));
+          height: calc(42 * var(--u));
+          border-radius: calc(18 * var(--u)) calc(18 * var(--u)) 0 0;
+        }
+
+        69%, 70% {
+          transform: translate(0px, 0px) rotate(0deg) translate(0px, calc(-14 * var(--u))) rotate(0deg);
+          width: calc(3 * var(--u));
+          height: calc(36 * var(--u));
+          border-radius: calc(1.5 * var(--u));
+          animation-timing-function: linear;
+        }
+
+        85%, 87% {
+          transform: translate(0px, 0px) rotate(360deg) translate(0px, calc(-14 * var(--u))) rotate(0deg);
+          width: calc(3 * var(--u));
+          height: calc(36 * var(--u));
+          border-radius: calc(1.5 * var(--u));
+        }
+
+        93%, 100% {
+          transform: translate(calc(17.8 * var(--u)), calc(-21 * var(--u))) rotate(360deg) translate(0px, 0px) rotate(0deg);
+          width: calc(7 * var(--u));
+          height: calc(42 * var(--u));
+          border-radius: 0;
+        }
+      }
+
+      @keyframes back {
+        0%, 26% {
+          transform: translate(0px, 0px) rotate(0deg) translate(0px, 0px) rotate(0deg);
+          width: 0;
+          height: 0;
+          border-radius: calc(10 * var(--u));
+        }
+
+        31%, 43% {
+          transform: translate(0px, 0px) rotate(0deg) translate(0px, 0px) rotate(0deg);
+          width: calc(84 * var(--u));
+          height: calc(68 * var(--u));
+          border-radius: calc(10 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u)) calc(1 * var(--u));
+        }
+
+        49% {
+          transform: translate(0px, 0px) rotate(38deg) translate(0px, calc(21 * var(--u))) rotate(0deg);
+          width: calc(36 * var(--u));
+          height: calc(42 * var(--u));
+          border-radius: 0 0 calc(18 * var(--u)) calc(18 * var(--u));
+          animation-timing-function: linear;
+        }
+
+        63% {
+          transform: translate(0px, 0px) rotate(22deg) translate(0px, calc(21 * var(--u))) rotate(0deg);
+          width: calc(36 * var(--u));
+          height: calc(42 * var(--u));
+          border-radius: 0 0 calc(18 * var(--u)) calc(18 * var(--u));
+        }
+
+        69%, 87% {
+          transform: translate(0px, 0px) rotate(0deg) translate(0px, 0px) rotate(0deg);
+          width: calc(96 * var(--u));
+          height: calc(96 * var(--u));
+          border-radius: calc(48 * var(--u));
+        }
+
+        93%, 100% {
+          transform: translate(calc(var(--dx) * var(--u)), calc(21 * var(--u))) rotate(0deg) translate(0px, 0px) rotate(0deg);
+          width: 0;
+          height: 0;
+          border-radius: calc(48 * var(--u));
+        }
+      }
+
+      /* How many of the clock's 24 marks the hand has used up. */
+      @property --hand {
+        syntax: "<number>";
+        inherits: true;
+        initial-value: 0;
+      }
+
+      @keyframes hand {
+        0%, 70%, 89%, 100% {
+          --hand: 0;
+        }
+
+        85%, 86% {
+          --hand: 24;
+        }
+      }
+
+      @keyframes caret {
+        0%, 35%, 40% {
+          opacity: 1;
+        }
+
+        32.5%, 37.5% {
+          opacity: 0;
+        }
+      }
+
+      @keyframes name {
+        0%, 18%, 100% {
+          opacity: 0;
+        }
+
+        2%, 16% {
+          opacity: 1;
+        }
       }
 
       /* Projects */
@@ -274,6 +607,19 @@
         color: var(--muted);
       }
 
+      @media (min-width: 60rem) {
+        .intro {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          align-items: center;
+          gap: 2rem;
+        }
+
+        .reel {
+          margin-top: 0;
+        }
+      }
+
       @media (min-width: 44rem) {
         .cards {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -283,49 +629,54 @@
   </head>
   <body>
     <header class="intro">
-      <h1>
-        <svg class="logo" viewBox="0 0 2465 600" role="img" aria-label="Charan Reddy">
-          <!-- One line per letter, in writing order. They uncover the logo below. -->
-          <mask id="writing" maskUnits="userSpaceOnUse" x="0" y="0" width="2465" height="600">
-            <path style="--at: 0.3s; --for: 0.113s" pathLength="1" d="M172 249A85.5 87 0 1 0 172 351"/>
-            <path style="--at: 0.506s; --for: 0.228s" pathLength="1" d="M222.5 -5V405V300A76 87 0 0 1 374.5 300V405"/>
-            <path style="--at: 0.803s; --for: 0.226s" pathLength="1" d="M616.5 300A89.75 87 0 0 0 437 300A89.75 87 0 0 0 616.5 300V195V405"/>
-            <path style="--at: 1.088s; --for: 0.129s" pathLength="1" d="M698.5 195V405V300A76 87 0 0 1 823 233"/>
-            <path style="--at: 1.275s; --for: 0.226s" pathLength="1" d="M1034.8 300A89.75 87 0 0 0 855.3 300A89.75 87 0 0 0 1034.8 300V195V405"/>
-            <path style="--at: 1.56s; --for: 0.176s" pathLength="1" d="M1116.8 195V405V300A76 87 0 0 1 1268.8 300V405"/>
-            <path style="--at: 1.802s; --for: 0.129s" pathLength="1" d="M1410.8 195V405V300A76 87 0 0 1 1535.3 233"/>
-            <path style="--at: 1.952s; --for: 0.168s" pathLength="1" d="M1580 300H1738.5A86 87 0 1 0 1722 351"/>
-            <path style="--at: 2.187s; --for: 0.226s" pathLength="1" d="M1973 300A89.75 87 0 0 0 1793.5 300A89.75 87 0 0 0 1973 300V195V405"/>
-            <path style="--at: 2.483s; --for: 0.33s" pathLength="1" d="M2220 300A89.75 87 0 0 0 2040.5 300A89.75 87 0 0 0 2220 300V-5V405"/>
-            <path style="--at: 2.872s; --for: 0.228s" pathLength="1" d="M2296 195V300A76 87 0 0 0 2448 300V195V605"/>
-          </mask>
-          <path mask="url(#writing)" d="
-            M179.5 231.1A103 103 0 1 0 179.5 368.9L154.7 346.6A68 71.7 0 1 1 154.7 253.4Z
-            M205.5 0H239.5V227.2A89 103 0 0 1 391.5 300V400H357.5V300A59 71.7 0 0 0 239.5 300V400H205.5Z
-            M633.5 200V400H599.5V368.4A103 103 0 1 1 599.5 231.6V200ZM599.5 300A72.5 71.7 0 0 0 454.5 300A72.5 71.7 0 0 0 599.5 300Z
-            M681.5 200H715.5V227.2A89 103 0 0 1 825.7 212.7L806.3 239.5A59 71.7 0 0 0 715.5 300V400H681.5Z
-            M1051.8 200V400H1017.8V368.4A103 103 0 1 1 1017.8 231.6V200ZM1017.8 300A72.5 71.7 0 0 0 872.8 300A72.5 71.7 0 0 0 1017.8 300Z
-            M1099.8 200H1133.8V227.2A89 103 0 0 1 1285.8 300V400H1251.8V300A59 71.7 0 0 0 1133.8 300V400H1099.8Z
-            M1393.8 200H1427.8V227.2A89 103 0 0 1 1537.9 212.7L1518.5 239.5A59 71.7 0 0 0 1427.8 300V400H1393.8Z
-            M1754.8 315.6A103 103 0 1 0 1729.5 368.9L1704.7 346.6A68 71.7 0 0 1 1586.6 315.6ZM1586.6 284.4A68 71.7 0 0 1 1719.4 284.4Z
-            M1990 200V400H1956V368.4A103 103 0 1 1 1956 231.6V200ZM1956 300A72.5 71.7 0 0 0 1811 300A72.5 71.7 0 0 0 1956 300Z
-            M2237 0V400H2203V368.4A103 103 0 1 1 2203 231.6V0ZM2203 300A72.5 71.7 0 0 0 2058 300A72.5 71.7 0 0 0 2203 300Z
-            M2465 600H2431V372.8A89 103 0 0 1 2279 300V200H2313V300A59 71.7 0 0 0 2431 300V200H2465Z
-          "/>
-          <g class="pen" transform="translate(1973 217)">
-            <path d="M-17 -217H17V-17H-17Z"/>
-            <path class="nib" d="M-17 -17.5H17V-17L0 0L-17 -17Z"/>
-          </g>
-        </svg>
-      </h1>
-      <p>I build web apps and tools that make everyday work easier.</p>
-      <p class="muted">Software engineer in Hyderabad, India</p>
-      <address class="contact">
-        <a href="mailto:charanreddy.puchala@gmail.com">Email</a>
-        <a href="https://github.com/charanreddy-git" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
-        <a href="https://www.linkedin.com/in/puchala-charanreddy" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
-        <a href="https://x.com/charanstwt" target="_blank" rel="noopener noreferrer">X<span class="visually-hidden"> (opens in a new tab)</span></a>
-      </address>
+      <div>
+        <h1><img src="images/charan-reddy.svg" width="2465" height="600" alt="Charan Reddy"></h1>
+        <p>I build web apps and tools that make everyday work easier.</p>
+        <p class="muted">Software engineer in Hyderabad, India</p>
+        <address class="contact">
+          <a href="mailto:charanreddy.puchala@gmail.com">Email</a>
+          <a href="https://github.com/charanreddy-git" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a href="https://www.linkedin.com/in/puchala-charanreddy" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a href="https://x.com/charanstwt" target="_blank" rel="noopener noreferrer">X<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </address>
+      </div>
+      <div class="reel">
+        <input class="visually-hidden" type="checkbox" id="pause" aria-label="Pause animation">
+        <!-- The same 25 pieces and one red stroke become each project, then the d of the logo. -->
+        <div class="stage" aria-hidden="true">
+          <b class="back"></b>
+          <i class="hour line" style="--r: -2; --c: -2; --x: -25; --w: 14; --i: 22; --a: -30deg"></i>
+          <i style="--r: -2; --c: -1; --x: -11; --w: 8; --i: 23; --a: -15deg"></i>
+          <i style="--r: -2; --c: 0; --x: 2; --w: 12; --i: 1; --a: 15deg"></i>
+          <i class="hour done" style="--r: -2; --c: 1; --x: 14; --w: 6; --i: 2; --a: 30deg"></i>
+          <i class="hour" style="--r: -2; --c: 2; --x: 26; --w: 12; --i: 4; --a: 60deg"></i>
+          <i class="hour" style="--r: -1; --c: -2; --x: -28.5; --w: 7; --i: 20; --a: -60deg"></i>
+          <i class="line" style="--r: -1; --c: -1; --x: -15.5; --w: 13; --i: 21; --a: -45deg"></i>
+          <i class="hour" style="--r: -1; --c: 0; --x: -1.5; --w: 9; --i: 0; --a: 0deg"></i>
+          <i style="--r: -1; --c: 1; --x: 13; --w: 14; --i: 3; --a: 45deg"></i>
+          <i style="--r: -1; --c: 2; --x: 27.5; --w: 9; --i: 5; --a: 75deg"></i>
+          <i style="--r: 0; --c: -2; --x: -26; --w: 12; --i: 19; --a: -75deg"></i>
+          <i class="hour" style="--r: 0; --c: -1; --x: -14; --w: 6; --i: 18; --a: -90deg"></i>
+          <i class="hub line" style="--r: 0; --c: 0; --x: -0.5; --w: 15"></i>
+          <i class="hour" style="--r: 0; --c: 1; --x: 14.5; --w: 9; --i: 6; --a: 90deg"></i>
+          <i class="done" style="--r: 0; --c: 2; --x: 27; --w: 10; --i: 7; --a: 105deg"></i>
+          <i class="done" style="--r: 1; --c: -2; --x: -27.5; --w: 9; --i: 17; --a: -105deg"></i>
+          <i style="--r: 1; --c: -1; --x: -14; --w: 12; --i: 15; --a: -135deg"></i>
+          <i class="hour" style="--r: 1; --c: 0; --x: -1.5; --w: 7; --i: 12; --a: 180deg"></i>
+          <i class="line" style="--r: 1; --c: 1; --x: 11.5; --w: 13; --i: 9; --a: 135deg"></i>
+          <i class="hour" style="--r: 1; --c: 2; --x: 26.5; --w: 11; --i: 8; --a: 120deg"></i>
+          <i class="hour" style="--r: 2; --c: -2; --x: -26; --w: 12; --i: 16; --a: -120deg; --bc: -1; --br: -3"></i>
+          <i class="hour done" style="--r: 2; --c: -1; --x: -12.5; --w: 9; --i: 14; --a: -150deg"></i>
+          <i style="--r: 2; --c: 0; --x: -5; --w: 0; --i: 13; --a: -165deg"></i>
+          <i style="--r: 2; --c: 1; --x: -5; --w: 0; --i: 11; --a: 165deg"></i>
+          <i class="hour line" style="--r: 2; --c: 2; --x: -5; --w: 0; --i: 10; --a: 150deg; --bc: 1; --br: -3"></i>
+          <b class="red"></b>
+        </div>
+        <div class="reel-foot">
+          <p class="names" aria-hidden="true"><span>Bug Bingo</span><span>DaySale</span><span>LabullMed</span><span>Locus</span></p>
+          <label for="pause"><span>Pause</span><span>Play</span></label>
+        </div>
+      </div>
     </header>
 
     <main>

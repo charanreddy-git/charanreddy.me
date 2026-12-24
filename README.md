@@ -20,7 +20,7 @@ The page cuts any other size to the same shape, from the top.
 
 ## Logo
 
-- `images/charan-reddy.svg`: the name, as a file. The page has its own copy inside `index.html`, so the animation can draw it.
+- `images/charan-reddy.svg`: the name at the top of the page.
 - `images/icon.svg`: the icon in the browser tab.
 - `images/og.png`: the picture that apps show when someone shares the link, 1200 by 630 pixels.
 
@@ -28,6 +28,8 @@ Apps save that last picture by its address. After changing it, raise the number 
 
 ## Animation
 
-When the page opens, the red stroke of the logo writes the name, then takes its place in the first d. It is HTML and CSS only, plays once, and does not play for visitors who have reduced motion turned on.
+The visual next to the name is HTML and CSS only. 25 black pieces and the red stroke of the logo become each project in turn: a bingo board for Bug Bingo, a text message for DaySale, a capsule for LabullMed, an exam timer for Locus. Then they form the d of the logo and start again.
 
-The timings belong together: `--at` and `--for` on each letter in `index.html`, and the `pen` and `nib` animations in the CSS. To change the speed, multiply all of them by the same number.
+- One loop is 16 seconds. Every animation has the same length, so change them together.
+- The shapes are the `piece`, `red` and `back` keyframes in `index.html`.
+- Visitors can pause it. With reduced motion turned on, only the still d shows.
