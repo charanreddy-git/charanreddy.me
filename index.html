@@ -27,7 +27,6 @@
         color-scheme: only light;
         --text: #000;
         --muted: #666;
-        --tile: #f5f5f5;
         --large: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
         --gap: clamp(5rem, 9vw, 7rem);
       }
@@ -96,11 +95,10 @@
       }
 
       /* Introduction */
-      h1 {
-        margin-left: -0.04em;
-        font-size: clamp(2.25rem, 1.6rem + 3.6vw, 3.5rem);
-        line-height: 1;
-        letter-spacing: -0.045em;
+      h1 img {
+        display: block;
+        width: min(100%, clamp(16rem, 42vw, 26rem));
+        height: auto;
       }
 
       .intro {
@@ -114,7 +112,7 @@
       }
 
       h1 + p {
-        margin-top: 1.5rem;
+        margin-top: 1.25rem;
       }
 
       .muted {
@@ -174,33 +172,17 @@
         margin-top: 0.5rem;
       }
 
-      .tile {
-        position: relative;
-        aspect-ratio: 4 / 3;
-        margin-bottom: 1rem;
-        overflow: hidden;
-        border-radius: 0.75rem;
-        background: var(--tile);
-      }
-
-      .tile img {
-        position: absolute;
-        inset: 0;
-        width: auto;
+      /* The top of the website, always in the same shape. */
+      .card img {
+        display: block;
+        width: 100%;
         height: auto;
-        max-width: 78%;
-        max-height: 72%;
-        margin: auto;
-        border-radius: 0.5rem;
+        aspect-ratio: 12 / 7;
+        object-fit: cover;
+        object-position: top;
+        margin-bottom: 1rem;
+        border-radius: 0.75rem;
         box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
-      }
-
-      /* A tall picture starts near the top and runs off the bottom. */
-      .tile .tall {
-        top: 14%;
-        bottom: auto;
-        max-width: 50%;
-        max-height: none;
       }
 
       .card-head {
@@ -219,7 +201,7 @@
       .card-links a:first-child::after {
         position: absolute;
         inset: 0 0 auto;
-        aspect-ratio: 4 / 3;
+        aspect-ratio: 12 / 7;
         content: "";
       }
 
@@ -237,7 +219,7 @@
   </head>
   <body>
     <header class="intro">
-      <h1>Charan Reddy</h1>
+      <h1><img src="images/charan-reddy.svg" width="2465" height="600" alt="Charan Reddy"></h1>
       <p>I build web apps and tools that make everyday work easier.</p>
       <p class="muted">Software engineer in Hyderabad, India</p>
       <address class="contact">
@@ -253,9 +235,7 @@
         <h2 id="projects">Projects</h2>
         <ul class="cards">
           <li class="card">
-            <div class="tile">
-              <img src="images/bug-bingo.webp" width="720" height="817" alt="A bingo board with nine squares solved, one full row among them.">
-            </div>
+            <img src="images/bug-bingo.webp" width="960" height="560" alt="Bug Bingo with the bingo board on the left, the problem in the middle and the code editor on the right.">
             <div class="card-head">
               <h3>Bug Bingo</h3>
               <div class="card-links">
@@ -266,9 +246,7 @@
             <p>Bun, PostgreSQL, JavaScript</p>
           </li>
           <li class="card">
-            <div class="tile">
-              <img class="tall" src="images/daysale.webp" width="760" height="1105" alt="A finished sales text with a Copy button.">
-            </div>
+            <img src="images/daysale.webp" width="960" height="560" alt="DaySale after a report is uploaded, with the day’s totals.">
             <div class="card-head">
               <h3>DaySale</h3>
               <div class="card-links">
@@ -286,9 +264,7 @@
         <h2 id="freelance">Freelance</h2>
         <ul class="cards">
           <li class="card">
-            <div class="tile">
-              <img src="images/labullmed.webp" width="800" height="822" alt="A product card for a medicine, with links to request its price and see its details.">
-            </div>
+            <img src="images/labullmed.webp" width="960" height="560" alt="LabullMed home page, with a photo of a doctor talking to a patient.">
             <div class="card-head">
               <h3>LabullMed</h3>
               <div class="card-links">
@@ -299,9 +275,7 @@
             <p>HTML, CSS, JavaScript</p>
           </li>
           <li class="card">
-            <div class="tile">
-              <img src="images/locus.webp" width="1200" height="700" alt="A maths question with four options, the second one chosen.">
-            </div>
+            <img src="images/locus.webp" width="960" height="560" alt="Locus home page, with a sample maths question to try.">
             <div class="card-head">
               <h3>Locus</h3>
               <div class="card-links">

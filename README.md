@@ -12,8 +12,12 @@ python3 -m http.server
 
 ## Adding a project
 
-1. Save a picture of one part of the project in `images/` as WebP, about 1200 pixels wide. The page centres it on a grey tile.
+1. Take a screenshot of the whole website, 1280 by 747 pixels. Save it in `images/` as WebP, 960 by 560 pixels.
 2. In `index.html`, copy one `<li class="card">` block into the Projects or Freelance list.
-3. Change the picture, its `width`, `height` and `alt`, the text and the links. The first link also covers the picture.
+3. Change the picture, its `alt`, the text and the links. The first link also covers the picture.
 
-For a tall picture, add `class="tall"` to the `<img>`. It then starts near the top of the tile and runs off the bottom.
+The page cuts any other size to the same shape, from the top.
+
+## Logo
+
+The name at the top of the page is `images/charan-reddy.svg`.
